@@ -1,0 +1,4 @@
+*.vcd
+obj_dir/
+*_sim
+.DS_Store
