@@ -1,25 +1,25 @@
-module ALU(ALU_Result, Z, SRCA, SRCB, ALU_Control);
-    output Z;
-    output reg [31:0] ALU_Result;
-    input [31:0] SRCA, SRCB;
-    input [3:0] ALU_Control;
+module ALU(ALU_ResultM, ZEROE, SRCAE, SRCBE, ALU_ControlE);
+    output ZEROE;
+    output reg [31:0] ALU_ResultM;
+    input [31:0] SRCAE, SRCBE;
+    input [3:0] ALU_ControlE;
 
     always @(*) begin
-        case (ALU_Control)
-            4'b0000: ALU_Result = SRCA + SRCB; // ADD
-            4'b0001: ALU_Result = SRCA << SRCB[4:0]; // SLL
-            4'b0010: ALU_Result = ($signed(SRCA) < $signed(SRCB)) ? 32'b1: 32'b0; // SLT
-            4'b0011: ALU_Result = (SRCA < SRCB) ? 32'b1 : 32'b0; // SLTU
-            4'b0100: ALU_Result = SRCA ^ SRCB; // XOR
-            4'b0101: ALU_Result = SRCA >> SRCB[4:0]; // SRL
-            4'b0110: ALU_Result = SRCA | SRCB; //OR
-            4'b0111: ALU_Result = SRCA & SRCB; //AND
-            4'b1000: ALU_Result = SRCA - SRCB; //SUB
-            4'b1101: ALU_Result = ($signed(SRCA)) >>> SRCB[4:0]; //SRA
-            default: ALU_Result = 32'b0; // Default case
+        case (ALU_ControlE)
+            4'b0000: ALU_ResultM= = SRCAE + SRCBE; // ADD
+            4'b0001: ALU_ResultM = SRCAE << SRCBE[4:0]; // SLL
+            4'b0010: ALU_ResultM = ($signed(SRCAE) < $signed(SRCBE)) ? 32'b1: 32'b0; // SLT
+            4'b0011: ALU_ResultM = (SRCAE < SRCBE) ? 32'b1 : 32'b0; // SLTU
+            4'b0100: ALU_ResultM = SRCAE ^ SRCBE; // XOR
+            4'b0101: ALU_ResultM = SRCAE >> SRCBE[4:0]; // SRL
+            4'b0110: ALU_ResultM = SRCAE | SRCBE; //OR
+            4'b0111: ALU_ResultM = SRCAE & SRCBE; //AND
+            4'b1000: ALU_ResultM = SRCAE - SRCBE; //SUB
+            4'b1101: ALU_ResultM = ($signed(SRCAE)) >>> SRCBE[4:0]; //SRA
+            default: ALU_ResultM = 32'b0; // Default case
         endcase
     end
 
-    assign Z = (ALU_Result == 0);
-    
+    assign ZEROE = (ALU_ResultM == 0);
+
 endmodule
