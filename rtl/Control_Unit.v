@@ -4,7 +4,9 @@ output reg RegWriteD, MemWriteD, JumpD, BranchD, ALUSrcD;
 output reg [1:0] ImmSrcD, ResultSrcD;
 
 always @(*)
-
+begin
+    
+case(opcode)
 default: begin
 RegWriteD = 0; MemWriteD = 0; JumpD = 0; BranchD = 0; ALUSrcD = 0; ImmSrD = 0; ResultSrcD = 0; ALU_OpD = 00;
 end
@@ -28,6 +30,7 @@ end
 7'b1100011: begin
     RegWriteD = 1; MemWriteD = 0; JumpD = 0; BranchD = 1, ALUSrcD = 1; Immsrc = 00; ALU_OpD = 11; // I Type
 end
-
+endcase
+end
 endmodule
 
