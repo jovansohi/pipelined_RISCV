@@ -1,9 +1,9 @@
-module Control_Unit(RegWriteD, ResultSrcD, MemWriteD, JumpD, BranchD, ALUSrcAD, ALUSrcBD,
-                    ImmSrcD, ALU_OpD, PCTargetSrcD, opcodeD);
-    input  [6:0] opcodeD;
-    output reg RegWriteD, MemWriteD, JumpD, BranchD, ALUSrcBD, PCTargetSrcD;
-    output reg [1:0] ResultSrcD, ALU_OpD, ALUSrcAD;
-    output reg [2:0] ImmSrcD;
+module Control_Unit(
+    input  [6:0] opcodeD,
+    output reg RegWriteD, MemWriteD, JumpD, BranchD, ALUSrcBD, PCTargetSrcD,
+    output reg [1:0] ResultSrcD, ALUSrcAD, ALU_OpD,
+    output reg [2:0] ImmSrcD
+);
 
     always @(*) begin
         // Defaults: every signal "off" (no latches)
