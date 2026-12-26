@@ -1,8 +1,9 @@
-module ALU_Decoder(ALU_ControlD, ALU_OpD, funct3, funct7);
-input [6:0] funct7;
-input [1:0] ALU_OpD;
-input [2:0] funct3;
-output reg [3:0] ALU_ControlD;
+module ALU_Decoder(
+        output reg [3:0] ALU_ControlD, 
+        input [1:0] ALU_OpD, 
+        input [2:0] funct3, 
+        input [6:0] funct7);
+
 
 always @(*)
 case(ALU_OpD)
